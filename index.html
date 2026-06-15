@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Jishnu Nath | VLSI & RTL Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #040110;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Cyberpunk Neon Purple Master Styles */
+        .neon-glow-purple {
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.8), 0 0 20px rgba(217, 70, 239, 0.5);
+        }
+        .cyber-border {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            background: rgba(10, 6, 28, 0.8);
+            backdrop-filter: blur(16px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cyber-border:hover {
+            box-shadow: 0 0 35px rgba(168, 85, 247, 0.4), 0 0 60px rgba(232, 121, 249, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.6);
+            transform: translateY(-4px);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040110;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #250b4d;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(168, 85, 247, 0.8);
+        }
+        .terminal-loader::after {
+            content: '█';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        .timeline-card {
+            opacity: 0;
+            transform: translateY(50px) scale(0.97);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .timeline-card.reveal {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        /* Tab Button Accentuation Matrix */
+        .tab-btn.active {
+            border-color: rgba(168, 85, 247, 0.8);
+            color: #fdf4ff;
+            background-color: rgba(168, 85, 247, 0.15);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-purple-600 selection:text-white">
+
+    <canvas id="hardwareCanvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-slate-950/40 backdrop-blur-md border-b border-purple-950/30 px-4 sm:px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="mono text-lg sm:text-xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-indigo-400">
+                JISHNU<span class="text-xs text-purple-400">.dev</span>
+            </a>
+            <div class="hidden lg:flex space-x-8 mono text-xs uppercase tracking-wider">
+                <a href="#about" class="text-slate-400 hover:text-purple-400 transition-colors">// architectural_core</a>
+                <a href="#projects" class="text-slate-400 hover:text-purple-400 transition-colors">// project_vault_tabs</a>
+                <a href="#timeline" class="text-slate-400 hover:text-purple-400 transition-colors">// execution_tracks</a>
+                <a href="#contact" class="text-slate-400 hover:text-purple-400 transition-colors">// handshake</a>
+            </div>
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <a href="https://github.com/notjishnu4690" target="_blank" class="text-slate-400 hover:text-purple-400 transition-colors text-lg">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/sai-jishnu-nath-gorthi-58a625287" target="_blank" class="mono text-[11px] border border-purple-500/30 text-purple-400 px-3 sm:px-4 py-2 rounded bg-purple-950/10 hover:bg-purple-500 hover:text-white transition-all duration-300">
+                    <i class="fab fa-linkedin-in mr-1 sm:mr-2"></i>LINKEDIN
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center justify-center pt-24 pb-12 px-4 sm:px-6 relative">
+        <div class="max-w-4xl text-center z-10 w-full">
+            <div class="flex justify-center items-center gap-2 sm:gap-3 mb-6 flex-wrap">
+                <div class="inline-block mono text-[10px] sm:text-[11px] text-purple-400 bg-purple-950/20 px-3 py-1.5 rounded-full border border-purple-800/30 tracking-wider uppercase">
+                    <i class="fas fa-satellite-dish mr-1.5"></i> Greater Hyderabad Area
+                </div>
+                <div class="inline-flex items-center mono text-[10px] sm:text-[11px] text-purple-300 bg-fuchsia-950/20 px-3 py-1.5 rounded-full border border-fuchsia-500/30 tracking-wider shadow-[0_0_15px_rgba(168,85,247,0.1)]">
+                    <i class="fas fa-shield-halved mr-1.5 text-purple-400"></i> RTL_VERIFIED
+                </div>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-8xl font-extrabold tracking-tight mb-4 break-words">
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-200 to-purple-300">Sai Jishnu Nath</span>
+            </h1>
+            
+            <p class="mono text-purple-400 text-sm sm:text-base md:text-xl mb-8 min-h-[2rem] terminal-loader tracking-wide" id="typing-text"></p>
+            
+            <p class="text-slate-400 max-w-2xl mx-auto mb-10 text-xs sm:text-sm md:text-base leading-relaxed">
+                ECE Student specializing in hardware description frameworks and digital synthesis architectures. Engineering deterministic silicon tracks utilizing structural RTL workflows.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 w-full max-w-md mx-auto sm:max-w-none">
+                <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white font-semibold tracking-wide shadow-[0_0_25px_rgba(168,85,247,0.3)] hover:shadow-[0_0_40px_rgba(168,85,247,0.6)] transition-all text-center text-sm">
+                    Inspect Project Vault Matrix ↑
+                </a>
+                <button onclick="toggleAgentWindow()" class="w-full sm:w-auto px-8 py-3.5 rounded border border-purple-500/40 bg-purple-950/40 hover:bg-purple-900/40 text-purple-300 font-semibold tracking-wide cursor-pointer transition-all text-center mono text-sm">
+                    <i class="fas fa-brain mr-2 animate-pulse"></i> Chat with JISHNU_CORE AI
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-6 hidden md:block mono text-[10px] text-purple-800 tracking-widest">
+            ENGINE STATUS // INTERACTIVE MONITOR RETICLE ACTIVE // MODE_01
+        </div>
+    </section>
+
+    <section id="about" class="py-20 sm:py-32 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-5 relative w-full max-w-md mx-auto lg:max-w-none">
+                <div class="aspect-square rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group cyber-border">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-fuchsia-500/5 pointer-events-none"></div>
+                    <div class="flex justify-between items-center border-b border-purple-900/40 pb-4">
+                        <span class="mono text-xs text-purple-400 tracking-wider"><i class="fas fa-microchip mr-2 animate-pulse"></i>SYS_FAB_MONITOR</span>
+                        <span class="text-purple-400 text-xs mono" id="scrollPercentageReadout">0.0%</span>
+                    </div>
+                    <div class="my-auto space-y-4 mono text-[11px] sm:text-xs text-slate-400 py-6">
+                        <p class="text-white font-bold">// REAL-TIME BLUEPRINTING</p>
+                        <p id="layerStatus1" class="transition-all duration-300">> Stage 01: Lithography Wafer ... [ACTIVE]</p>
+                        <p id="layerStatus2" class="transition-all duration-300">> Stage 02: Control Logic FSM ... [LOCKED]</p>
+                        <p id="layerStatus3" class="transition-all duration-300">> Stage 03: Schematic Routing ... [LOCKED]</p>
+                    </div>
+                    <div class="border-t border-purple-900/40 pt-4 text-[10px] text-purple-600 mono tracking-tight flex justify-between">
+                        <span>TARGET: VERILOG_SYNTH</span>
+                        <span id="activeModeLabel" class="text-fuchsia-400">MODE: STEPPER</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-7 space-y-6 text-left">
+                <div class="mono text-xs text-purple-400 uppercase tracking-widest">// Profile Substrate</div>
+                <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight">Translating Logic to Physical Substrates</h2>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    Focused on the boundaries separating logical design specifications from tangible chip packages. I configure high-reliability modules using standard hardware modeling processes, verifying every trace path for efficiency.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                    <div class="p-5 bg-purple-950/10 border border-purple-950/40 rounded-xl">
+                        <div class="mono text-xs text-purple-400 mb-2"><i class="fas fa-wave-square mr-2"></i>01 / RTL ARCHITECTURE</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Synthesizable blocks planned with architectural precision, balancing area optimization, timing paths, and overall register space consumption.</p>
+                    </div>
+                    <div class="p-5 bg-purple-950/10 border border-purple-950/40 rounded-xl">
+                        <div class="mono text-xs text-fuchsia-400 mb-2"><i class="fas fa-atom mr-2"></i>02 / SEMICONDUCTOR TECH</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Analyzing gate array rules, deep fabrication dynamics, and sub-micron design considerations to scale structural layouts effectively.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 sm:py-32 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <div class="mono text-xs text-purple-400 uppercase tracking-widest">// Hardware Registry Matrix</div>
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight mt-2">Project Vault Explorer</h2>
+            <p class="text-slate-500 text-xs sm:text-sm max-w-xl mx-auto mt-3">
+                Click tabs to load compiled projects, or use the execution portal below to dynamically map new repositories into the system.
+            </p>
+        </div>
+
+        <div id="dynamicTabBar" class="flex flex-wrap justify-center gap-2 mb-8 mono text-xs">
+            </div>
+
+        <div id="dynamicTabPanels" class="w-full mb-16">
+            </div>
+
+        <div class="p-6 sm:p-8 rounded-2xl border border-dashed border-purple-500/30 bg-purple-950/5 text-left space-y-6">
+            <div class="border-b border-purple-900/40 pb-3 flex items-center justify-between">
+                <h3 class="text-lg sm:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400 mono">
+                    <i class="fas fa-plus-circle mr-2"></i> Project Injection Console
+                </h3>
+                <span class="text-[10px] bg-purple-950 border border-purple-800 text-purple-400 px-2 py-0.5 rounded mono">PORTAL_01</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mono text-xs">
+                <div class="flex flex-col space-y-2">
+                    <label class="text-slate-400">Project Title</label>
+                    <input type="text" id="newProjTitle" placeholder="e.g., 16-Bit ALU Design" class="bg-slate-950 border border-purple-900/60 rounded p-2.5 text-white focus:outline-none focus:border-purple-500" />
+                </div>
+                <div class="flex flex-col space-y-2">
+                    <label class="text-slate-400">Technology Tag</label>
+                    <input type="text" id="newProjTag" placeholder="e.g., VIVADO / VERILOG" class="bg-slate-950 border border-purple-900/60 rounded p-2.5 text-white focus:outline-none focus:border-purple-500" />
+                </div>
+                <div class="flex flex-col space-y-2 sm:col-span-2">
+                    <label class="text-slate-400">GitHub Secure URL Link (`https://...`)</label>
+                    <input type="url" id="newProjLink" placeholder="https://github.com/notjishnu4690/your-repo" class="bg-slate-950 border border-purple-900/60 rounded p-2.5 text-white focus:outline-none focus:border-purple-500" />
+                </div>
+                <div class="flex flex-col space-y-2 sm:col-span-2">
+                    <label class="text-slate-400">Architectural Description</label>
+                    <textarea id="newProjDesc" rows="3" placeholder="Describe the registers, simulation parameters, and synthesis targets..." class="bg-slate-950 border border-purple-900/60 rounded p-2.5 text-white focus:outline-none focus:border-purple-500 resize-none"></textarea>
+                </div>
+            </div>
+            <button onclick="injectNewProject()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-mono text-xs tracking-wider py-3 rounded cursor-pointer transition-all duration-300 shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+                RUN_COMPILATION // INJECT REPOSITORY
+            </button>
+        </div>
+    </section>
+
+    <section id="timeline" class="py-20 sm:py-32 bg-purple-950/10 border-y border-purple-950/20 px-4 sm:px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 sm:mb-20">
+                <div class="mono text-xs text-fuchsia-400 uppercase tracking-widest">// Operational Clock Cycles</div>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mt-2">Milestone Synthesis</h2>
+            </div>
+
+            <div class="relative border-l border-purple-900/30 md:left-1/2 md:border-l-0 md:after:content-[''] md:after:absolute md:after:top-0 md:after:bottom-0 md:after:left-1/2 md:after:w-[1px] md:after:bg-purple-900/20">
+                
+                <div class="timeline-card relative pl-6 sm:pl-8 pb-16 md:w-1/2 md:pl-0 md:pr-12 md:text-right md:left-0 text-left" id="card1">
+                    <div class="absolute top-2 left-0 -translate-x-1/2 w-4 h-4 bg-slate-950 border-2 border-purple-400 rounded-full z-10 shadow-[0_0_12px_rgba(168,85,247,0.8)] md:left-auto md:right-0 md:translate-x-1/2"></div>
+                    <div class="bg-purple-950/10 p-5 sm:p-6 rounded-xl border border-purple-900/30 hover:border-purple-500/40 transition-colors">
+                        <span class="mono text-xs text-purple-400 block mb-2">Academic Matrix</span>
+                        <h4 class="text-base sm:text-lg font-bold text-white">Electronics & Communication Engineering</h4>
+                        <p class="text-xs text-slate-500 mono mt-1">Core Academic Layer</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-3">Cultivating hardware-software integration tracks including signal synthesis, complex circuit configurations, and foundational logic trees.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card relative pl-6 sm:pl-8 pb-16 md:w-1/2 md:pl-12 md:left-1/2 text-left" id="card2">
+                    <div class="absolute top-2 left-0 -translate-x-1/2 w-4 h-4 bg-slate-950 border-2 border-fuchsia-400 rounded-full z-10 shadow-[0_0_12px_rgba(232,121,249,0.8)]"></div>
+                    <div class="bg-purple-950/10 p-5 sm:p-6 rounded-xl border border-purple-900/30 hover:border-fuchsia-500/40 transition-colors">
+                        <span class="mono text-xs text-fuchsia-400 block mb-2">Accelerated Assembly</span>
+                        <h4 class="text-base sm:text-lg font-bold text-white">AI Hackathon Participant</h4>
+                        <p class="text-xs text-purple-500 mono mt-1">Algorithmic Interface Node</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-3">Iterated operational models within hyper-compressed timeframes, aligning structural programming assets with deployment realities.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card relative pl-6 sm:pl-8 md:w-1/2 md:pl-0 md:pr-12 md:text-right md:left-0 text-left" id="card3">
+                    <div class="absolute top-2 left-0 -translate-x-1/2 w-4 h-4 bg-slate-950 border-2 border-cyan-400 rounded-full z-10 shadow-[0_0_12px_rgba(6,182,212,0.8)] md:left-auto md:right-0 md:translate-x-1/2"></div>
+                    <div class="bg-purple-950/10 p-5 sm:p-6 rounded-xl border border-purple-900/30 hover:border-cyan-500/40 transition-colors">
+                        <span class="mono text-xs text-cyan-400 block mb-2">Simulation Space</span>
+                        <h4 class="text-base sm:text-lg font-bold text-white">Digital Logic Design Focus</h4>
+                        <p class="text-xs text-purple-500 mono mt-1">HDL Prototyping</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-3">Authoring structurally accurate Verilog scripts, validating system blocks via test benches, and resolving deep RTL operational bugs.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 sm:py-32 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 sm:mb-20">
+            <div class="mono text-xs text-purple-400 uppercase tracking-widest">// Component Registers</div>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mt-2">Silicon Architecture Blocks</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-left">
+            <div class="p-6 rounded-xl cyber-border">
+                <div class="w-10 h-10 rounded bg-purple-950/40 flex items-center justify-center border border-purple-500/30 mb-6 text-purple-400">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-3 text-white">RTL & Logic Design</h3>
+                <ul class="space-y-2.5 mono text-xs text-slate-400">
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full mr-2.5 shadow-[0_0_6px_rgba(168,85,247,1)]"></span> Verilog HDL Engineering</li>
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full mr-2.5 shadow-[0_0_6px_rgba(168,85,247,1)]"></span> Digital Logic Design Core</li>
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full mr-2.5 shadow-[0_0_6px_rgba(168,85,247,1)]"></span> Functional Test-Benching</li>
+                </ul>
+            </div>
+            <div class="p-6 rounded-xl cyber-border">
+                <div class="w-10 h-10 rounded bg-fuchsia-950/40 flex items-center justify-center border border-fuchsia-500/30 mb-6 text-fuchsia-400">
+                    <i class="fas fa-circle-nodes"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-3 text-white">Semiconductors</h3>
+                <ul class="space-y-2.5 mono text-xs text-slate-400">
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-fuchsia-400 rounded-full mr-2.5 shadow-[0_0_6px_rgba(232,121,249,1)]"></span> Semiconductor Technology</li>
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-fuchsia-400 rounded-full mr-2.5 shadow-[0_0_6px_rgba(232,121,249,1)]"></span> VLSI Concepts & Layouts</li>
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-fuchsia-400 rounded-full mr-2.5 shadow-[0_0_6px_rgba(232,121,249,1)]"></span> Gate Array Formations</li>
+                </ul>
+            </div>
+            <div class="p-6 rounded-xl cyber-border">
+                <div class="w-10 h-10 rounded bg-cyan-950/40 flex items-center justify-center border border-cyan-500/30 mb-6 text-cyan-400">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-3 text-white">System Integration</h3>
+                <ul class="space-y-2.5 mono text-xs text-slate-400">
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full mr-2.5 shadow-[0_0_6px_rgba(6,182,212,1)]"></span> AI Hackathon Prototyping</li>
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full mr-2.5 shadow-[0_0_6px_rgba(6,182,212,1)]"></span> Version Branching via Git</li>
+                    <li class="flex items-center"><span class="w-1.5 h-1.5 bg-cyan-400 rounded-full mr-2.5 shadow-[0_0_6px_rgba(6,182,212,1)]"></span> Hardware-Software Interfacing</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto mb-16">
+        <div class="bg-slate-950 rounded-xl border border-purple-900/40 overflow-hidden shadow-2xl relative">
+            <div class="bg-slate-900/60 px-4 py-3 border-b border-purple-950/20 flex justify-between items-center">
+                <div class="flex space-x-1.5">
+                    <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
+                </div>
+                <div class="mono text-xs text-purple-500">guest@jishnu.dev: ~</div>
+                <div class="w-4"></div>
+            </div>
+            <div class="p-5 sm:p-6 mono text-sm space-y-4 text-left">
+                <div>
+                    <span class="text-purple-400">guest@jishnu.dev:~$</span> <span class="text-white">cat network_handshake.json</span>
+                </div>
+                <div class="text-slate-400 leading-relaxed text-xs sm:text-sm">
+                    Connection lines are fully listening. Ready to interface for VLSI entry roles, integrated systems engineering discussions, or custom RTL design validation requests.
+                </div>
+                <div class="pt-4 flex flex-wrap gap-4 sm:gap-6 text-xs border-t border-purple-950/20 mt-4">
+                    <a href="mailto:saijishnunath@gmail.com" class="text-purple-400 hover:underline flex items-center">
+                        <i class="fas fa-envelope mr-2"></i> saijishnunath@gmail.com
+                    </a>
+                    <a href="https://www.linkedin.com/in/sai-jishnu-nath-gorthi-58a625287" target="_blank" class="text-purple-400 hover:underline flex items-center">
+                        <i class="fab fa-linkedin-in mr-2"></i> LinkedIn Matrix
+                    </a>
+                    <a href="https://github.com/notjishnu4690" target="_blank" class="text-purple-400 hover:underline flex items-center">
+                        <i class="fab fa-github mr-2"></i> GitHub Repositories
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
+        <button onclick="toggleAgentWindow()" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-purple-950 border border-purple-500/60 flex items-center justify-center text-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:shadow-[0_0_35px_rgba(168,85,247,0.7)] hover:text-white hover:scale-105 transition-all duration-300 cursor-pointer">
+            <i class="fas fa-brain text-base sm:text-lg"></i>
+        </button>
+
+        <div id="agentTerminalWindow" class="hidden absolute bottom-16 right-0 w-[calc(100vw-2rem)] sm:w-[380px] max-w-[380px] bg-slate-950 border border-purple-900 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+            <div class="bg-slate-900 px-4 py-2.5 border-b border-purple-950 flex justify-between items-center text-xs mono">
+                <span class="text-purple-400 font-bold"><i class="fas fa-circle-nodes mr-1.5 text-[10px] animate-pulse"></i> JISHNU_CORE_v2.5</span>
+                <button onclick="toggleAgentWindow()" class="text-slate-500 hover:text-white cursor-pointer"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-4 h-64 overflow-y-auto mono text-xs space-y-3 bg-slate-950/90 text-slate-300 text-left" id="agentStreamOutput">
+                <div class="text-purple-500">// Deep Reasoning Agent Network Node Active.</div>
+                <div class="bg-purple-950/20 border border-purple-900/30 p-2.5 rounded text-slate-300">
+                    <span class="text-fuchsia-400 font-bold">JISHNU_CORE:</span> Communications online. I function identically to ChatGPT, but am completely mapped to Sai Jishnu Nath's profile framework. Query me on any of his active hardware projects or core skills.
+                </div>
+            </div>
+            <div class="p-2 bg-slate-900 border-t border-purple-950 flex items-center gap-2">
+                <input type="text" id="chatInput" placeholder="Ask about projects, skills, profile..." onkeydown="if(event.key === 'Enter') handleChatSubmit()" class="flex-1 bg-slate-950 border border-purple-900/60 rounded px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 font-mono" />
+                <button onclick="handleChatSubmit()" class="bg-purple-600 hover:bg-purple-500 text-white px-3 py-2 rounded text-xs font-mono tracking-wider cursor-pointer transition-colors">
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-12 text-center border-t border-purple-950/20 text-xs mono text-purple-700 tracking-wider px-4">
+        &copy; 2026 JISHNU.DEV // Sai Jishnu Nath. All Gates Latched.
+    </footer>
+
+    <script>
+        // --- 1. Typing Subtitle Subsystem ---
+        const words = [
+            "ECE Student & Hardware Designer",
+            "VLSI & RTL Design Enthusiast",
+            "Verilog HDL Code Modeler",
+            "AI Hackathon Innovator"
+        ];
+        let currentWordIdx = 0;
+        let typingTimer;
+
+        function runTyping() {
+            let characterArr = words[currentWordIdx].split("");
+            var typeAction = function() {
+                if (characterArr.length > 0) {
+                    var el = document.getElementById('typing-text');
+                    if(el) el.innerHTML += characterArr.shift();
+                } else {
+                    setTimeout(runDeleting, 2000);
+                    return false;
+                }
+                typingTimer = setTimeout(typeAction, 50);
+            };
+            typeAction();
+        }
+
+        function runDeleting() {
+            let characterArr = words[currentWordIdx].split("");
+            var deleteAction = function() {
+                if (characterArr.length > 0) {
+                    characterArr.pop();
+                    var el = document.getElementById('typing-text');
+                    if(el) el.innerHTML = characterArr.join("");
+                } else {
+                    currentWordIdx = (words.length > (currentWordIdx + 1)) ? currentWordIdx + 1 : 0;
+                    setTimeout(runTyping, 400);
+                    return false;
+                }
+                typingTimer = setTimeout(deleteAction, 25);
+            };
+            deleteAction();
+        }
+        runTyping();
+
+
+        // --- 2. Dynamic Hardware Project Tab Subsystem Array Matrix ---
+        const projectVault = [
+            {
+                id: "risc-core",
+                title: "8-Bit RISC Processor Core",
+                tag: "VERILOG HDL",
+                link: "https://github.com/notjishnu4690",
+                desc: "Designed and simulated an architectural processing unit mapping comprehensive functional stages. Configured customized internal modules mapping independent Arithmetic Logic Unit (ALU) parameters, memory control interfaces, and opcode read registers to streamline data path latency metrics.",
+                tokens: ["risc", "processor", "alu", "core"]
+            },
+            {
+                id: "traffic-fsm",
+                title: "Automated Traffic Light Controller FSM",
+                tag: "SYNTHESIS",
+                link: "https://github.com/notjishnu4690",
+                desc: "Constructed a structural sequence processing module built completely inside synthesizable guidelines. Maps counter matrices, synchronous reset loops, and emergency caution triggers. Integrated behavioral validation scripts to eliminate logic setup or hold violations inside gate path routing grids.",
+                tokens: ["fsm", "traffic", "light", "state machine"]
+            }
+        ];
+
+        function renderProjectTabs() {
+            const tabBar = document.getElementById('dynamicTabBar');
+            const panelContainer = document.getElementById('dynamicTabPanels');
+            
+            tabBar.innerHTML = "";
+            panelContainer.innerHTML = "";
+
+            projectVault.forEach((proj, idx) => {
+                const isActive = idx === 0;
+                
+                // Construct Tab Selector Button
+                const btn = document.createElement('button');
+                btn.className = `tab-btn px-4 py-2.5 rounded border border-purple-900/40 text-slate-400 bg-purple-950/10 hover:border-purple-500/50 cursor-pointer transition-all duration-300 ${isActive ? 'active' : ''}`;
+                btn.setAttribute('onclick', `switchProjectTab('${proj.id}', this)`);
+                btn.innerHTML = `<i class="fas fa-microchip mr-2"></i> ${proj.title.split(' ')[0].toUpperCase()}_${proj.id.split('-')[1].toUpperCase()}`;
+                tabBar.appendChild(btn);
+
+                // Construct Content Panel Card
+                const panel = document.createElement('div');
+                panel.id = proj.id;
+                panel.className = `tab-panel ${isActive ? '' : 'hidden'} p-6 sm:p-8 rounded-2xl cyber-border text-left space-y-6`;
+                panel.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-purple-900/30 pb-4 flex-wrap gap-2">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">${proj.title}</h3>
+                        <span class="text-[10px] mono bg-purple-950/60 border border-purple-800/40 px-2.5 py-1 rounded text-purple-300">${proj.tag}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${proj.desc}</p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center pt-2 text-xs mono">
+                        <a href="${proj.link}" target="_blank" class="text-slate-400 hover:text-white transition-colors flex items-center"><i class="fab fa-github mr-1.5"></i> Source Code Repository</a>
+                        <button onclick="openAgentAndAsk('Explain the details for your ${proj.title}.')" class="text-purple-400 hover:text-fuchsia-400 transition-colors flex items-center cursor-pointer">
+                            <i class="fas fa-robot mr-2 animate-pulse"></i> Query Agent on this Repository →
+                        </button>
+                    </div>
+                `;
+                panelContainer.appendChild(panel);
+            });
+        }
+
+        function switchProjectTab(tabId, buttonEl) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.remove('hidden');
+            buttonEl.classList.add('active');
+        }
+
+        // Live Insertion Portal Logic
+        function injectNewProject() {
+            const title = document.getElementById('newProjTitle').value.trim();
+            const tag = document.getElementById('newProjTag').value.trim();
+            const link = document.getElementById('newProjLink').value.trim();
+            const desc = document.getElementById('newProjDesc').value.trim();
+
+            if(!title || !tag || !link || !desc) {
+                alert("Compilation Fault: All injection metrics must be populated.");
+                return;
+            }
+
+            const cleanId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            const cleanTokens = title.toLowerCase().split(' ');
+
+            const newRepoNode = { id: cleanId, title, tag, link, desc, tokens: cleanTokens };
+            projectVault.push(newRepoNode);
+
+            // Clear Input Form
+            document.getElementById('newProjTitle').value = "";
+            document.getElementById('newProjTag').value = "";
+            document.getElementById('newProjLink').value = "";
+            document.getElementById('newProjDesc').value = "";
+
+            // Re-compile View Structure
+            renderProjectTabs();
+            alert(`Compilation Success: ${title} linked to JISHNU_CORE brain matrix.`);
+        }
+
+        // Load project components onto lifecycle frame initialization
+        renderProjectTabs();
+
+
+        // --- 3. Scrub Scroll Canvas Engine with Mobile-Friendly Active Pointer Tracker ---
+        const canvas = document.getElementById('hardwareCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        let scrollRatio = 0;
+
+        let mouseX = -1000;
+        let mouseY = -1000;
+        let isPointerActive = false;
+
+        window.addEventListener('resize', () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            isPointerActive = true;
+        });
+        window.addEventListener('mouseleave', () => { isPointerActive = false; });
+
+        window.addEventListener('touchmove', (e) => {
+            if(e.touches.length > 0) {
+                mouseX = e.touches[0].clientX;
+                mouseY = e.touches[0].clientY;
+                isPointerActive = true;
+            }
+        }, { passive: true });
+        window.addEventListener('touchend', () => { isPointerActive = false; });
+
+        const energyPoints = [];
+        for (let i = 0; i < 45; i++) {
+            energyPoints.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                speed: Math.random() * 0.3 + 0.1,
+                size: Math.random() * 1.5 + 0.5
+            });
+        }
+
+        const logicSignals = [];
+        for(let j=0; j<15; j++) {
+            logicSignals.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                val: Math.random() > 0.5 ? "1" : "0",
+                speed: Math.random() * 1.5 + 0.5
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            if (maxScroll > 0) {
+                scrollRatio = window.scrollY / maxScroll;
+            }
+            
+            var readout = document.getElementById('scrollPercentageReadout');
+            if(readout) readout.innerText = (scrollRatio * 100).toFixed(1) + "%";
+            
+            var modeLabel = document.getElementById('activeModeLabel');
+            var layer1 = document.getElementById('layerStatus1');
+            var layer2 = document.getElementById('layerStatus2');
+            var layer3 = document.getElementById('layerStatus3');
+
+            if(scrollRatio <= 0.3) {
+                if(modeLabel) modeLabel.innerText = "MODE: STEPPER";
+                if(layer1) { layer1.innerText = "> Stage 01: Lithography Wafer ... [ACTIVE]"; layer1.style.color = "#a855f7"; }
+                if(layer2) { layer2.innerText = "> Stage 02: Control Logic FSM ... [LOCKED]"; layer2.style.color = ""; }
+            } 
+            else if(scrollRatio > 0.3 && scrollRatio <= 0.65) {
+                if(modeLabel) modeLabel.innerText = "MODE: RTL_FSM";
+                if(layer1) { layer1.innerText = "> Stage 01: Lithography Wafer ... [DONE]"; layer1.style.color = "rgba(168,85,247,0.4)"; }
+                if(layer2) { layer2.innerText = "> Stage 02: Control Logic FSM ... [ACTIVE]"; layer2.style.color = "#df46ef"; }
+                if(layer3) { layer3.innerText = "> Stage 03: Schematic Routing ... [LOCKED]"; layer3.style.color = ""; }
+            } 
+            else {
+                if(modeLabel) modeLabel.innerText = "MODE: SCHEMATIC";
+                if(layer2) { layer2.innerText = "> Stage 02: Control Logic FSM ... [DONE]"; layer2.style.color = "rgba(223,70,239,0.4)"; }
+                if(layer3) { layer3.innerText = "> Stage 03: Schematic Routing ... [ACTIVE]"; layer3.style.color = "#06b6d4"; }
+            }
+
+            const cards = document.querySelectorAll('.timeline-card');
+            cards.forEach(card => {
+                const revealPoint = window.innerHeight * 0.85;
+                if(card.getBoundingClientRect().top < revealPoint) {
+                    card.classList.add('reveal');
+                } else {
+                    card.classList.remove('reveal');
+                }
+            });
+        });
+
+        function mainHardwareLoop() {
+            ctx.clearRect(0, 0, w, h);
+            const cx = w * 0.5;
+            const cy = h * 0.5;
+
+            ctx.strokeStyle = 'rgba(46, 16, 101, 0.12)';
+            ctx.lineWidth = 1;
+            const separation = 55;
+            for(let x = 0; x < w; x += separation) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for(let y = 0; y < h; y += separation) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            let waferAlpha = Math.max(0, 1 - (scrollRatio / 0.35));
+            if (waferAlpha > 0) {
+                ctx.save();
+                ctx.globalAlpha = waferAlpha;
+                ctx.strokeStyle = 'rgba(147, 51, 234, 0.08)';
+                ctx.lineWidth = 1;
+
+                const maxRadius = Math.min(w, h) * 0.45;
+                ctx.beginPath();
+                ctx.arc(cx, cy, maxRadius, 0, Math.PI * 2);
+                ctx.arc(cx, cy, maxRadius * 0.7, 0, Math.PI * 2);
+                ctx.stroke();
+
+                const dSize = 60;
+                ctx.strokeStyle = 'rgba(168, 85, 247, 0.04)';
+                for (let x = cx - maxRadius; x < cx + maxRadius; x += dSize) {
+                    ctx.beginPath(); ctx.moveTo(x, cy - maxRadius); ctx.lineTo(x, cy + maxRadius); ctx.stroke();
+                }
+                for (let y = cy - maxRadius; y < cy + maxRadius; y += dSize) {
+                    ctx.beginPath(); ctx.moveTo(cx - maxRadius, y); ctx.lineTo(cx + maxRadius, y); ctx.stroke();
+                }
+
+                let scanY = (Date.now() * 0.08) % (maxRadius * 2) + (cy - maxRadius);
+                ctx.strokeStyle = 'rgba(232, 121, 249, 0.3)';
+                ctx.lineWidth = 1.5;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#e879f9';
+                ctx.beginPath();
+                ctx.moveTo(cx - maxRadius, scanY);
+                ctx.lineTo(cx + maxRadius, scanY);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            let fsmAlpha = scrollRatio <= 0.3 ? (scrollRatio / 0.3) : Math.max(0, 1 - ((scrollRatio - 0.3) / 0.35));
+            if (fsmAlpha > 0) {
+                ctx.save();
+                ctx.globalAlpha = fsmAlpha * 0.8;
+                
+                const states = [
+                    { name: "ST_IDLE", x: cx - (w < 640 ? 80 : 160), y: cy - 100 },
+                    { name: "ST_FETCH", x: cx + (w < 640 ? 80 : 160), y: cy - 100 },
+                    { name: "ST_DECODE", x: cx + (w < 640 ? 80 : 160), y: cy + 100 },
+                    { name: "ST_EXECUTE", x: cx - (w < 640 ? 80 : 160), y: cy + 100 }
+                ];
+
+                let activeIdx = Math.floor(Date.now() / 1500) % 4;
+                ctx.lineWidth = 1;
+                ctx.font = '10px "JetBrains Mono"';
+
+                ctx.strokeStyle = 'rgba(168, 85, 247, 0.15)';
+                ctx.beginPath();
+                ctx.moveTo(states[0].x, states[0].y);
+                for(let s=1; s<4; s++) ctx.lineTo(states[s].x, states[s].y);
+                ctx.closePath();
+                ctx.stroke();
+
+                states.forEach((st, idx) => {
+                    let isCurrent = (idx === activeIdx);
+                    ctx.fillStyle = isCurrent ? 'rgba(223, 70, 239, 0.12)' : 'rgba(10, 6, 28, 0.4)';
+                    ctx.strokeStyle = isCurrent ? 'rgba(223, 70, 239, 0.7)' : 'rgba(168, 85, 247, 0.2)';
+                    ctx.lineWidth = isCurrent ? 2 : 1;
+                    
+                    if(isCurrent) {
+                        ctx.shadowBlur = 12;
+                        ctx.shadowColor = '#df46ef';
+                    } else {
+                        ctx.shadowBlur = 0;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, w < 640 ? 28 : 35, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = isCurrent ? '#f472b6' : 'rgba(168, 85, 247, 0.5)';
+                    ctx.fillText(st.name, st.x - 24, st.y + 4);
+                });
+                ctx.restore();
+            }
+
+            let schematicAlpha = Math.min(1, (scrollRatio - 0.55) / 0.35);
+            if (schematicAlpha > 0) {
+                ctx.save();
+                ctx.globalAlpha = schematicAlpha;
+                ctx.strokeStyle = 'rgba(6, 182, 212, 0.15)';
+                ctx.lineWidth = 1;
+
+                const modules = [
+                    { label: "[ AND_0 ]", x: cx - (w < 640 ? 100 : 220), y: cy - 80 },
+                    { label: "[ NOT_1 ]", x: cx - (w < 640 ? 100 : 220), y: cy + 120 },
+                    { label: "[ XOR_2 ]", x: cx + (w < 640 ? 100 : 180), y: cy + 20 },
+                    { label: "[ MUX_3 ]", x: cx, y: cy + 160 }
+                ];
+
+                modules.forEach(gate => {
+                    ctx.fillStyle = 'rgba(13, 10, 40, 0.5)';
+                    ctx.strokeRect(gate.x - 35, gate.y - 18, 70, 36);
+                    ctx.fillRect(gate.x - 35, gate.y - 18, 70, 36);
+
+                    ctx.fillStyle = 'rgba(6, 182, 212, 0.5)';
+                    ctx.font = '10px "JetBrains Mono"';
+                    ctx.fillText(gate.label, gate.x - 22, gate.y + 4);
+
+                    ctx.beginPath();
+                    ctx.moveTo(gate.x + 35, gate.y);
+                    ctx.lineTo(gate.x + (w < 640 ? 55 : 95), gate.y);
+                    ctx.stroke();
+                });
+
+                ctx.font = '11px "JetBrains Mono"';
+                ctx.fillStyle = 'rgba(6, 182, 212, 0.6)';
+                logicSignals.forEach(sig => {
+                    sig.x += sig.speed;
+                    if(sig.x > w) {
+                        sig.x = 0; sig.y = Math.random() * h;
+                    }
+                    ctx.fillText(sig.val, sig.x, sig.y);
+                });
+                ctx.restore();
+            }
+
+            const fabFactor = scrollRatio * 3.5;
+            if (fabFactor > 0.05) {
+                ctx.save();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = 'rgba(168, 85, 247, 0.45)';
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = 'rgba(168, 85, 247, 0.6)';
+                
+                const fSize = Math.min(w * 0.6 > 230 ? 230 : w * 0.6, 110 + (fabFactor * 120));
+                ctx.strokeRect(cx - fSize/2, cy - fSize/2, fSize, fSize);
+                
+                ctx.strokeStyle = 'rgba(6, 182, 212, 0.12)';
+                ctx.strokeRect(cx - fSize/2.4, cy - fSize/2.4, fSize/1.2, fSize/1.2);
+
+                if (fabFactor > 1.4 && fSize > 80) {
+                    ctx.fillStyle = 'rgba(168, 85, 247, 0.65)';
+                    const cWidth = Math.min(65, (fabFactor - 1.4) * 55);
+                    ctx.fillRect(cx - cWidth/2, cy - cWidth/2, cWidth, cWidth);
+                    
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = 'rgba(232, 121, 249, 0.7)';
+                    ctx.font = '9px "JetBrains Mono"';
+                    ctx.fillText("CORE_SUBSTRATE", cx - 35, cy - cWidth - 10);
+                }
+                ctx.restore();
+            }
+
+            if (isPointerActive && mouseX > 0 && mouseY > 0) {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(232, 121, 249, 0.35)';
+                ctx.lineWidth = 1;
+                ctx.shadowBlur = 6;
+                ctx.shadowColor = '#e879f9';
+
+                ctx.beginPath();
+                ctx.moveTo(mouseX, 0); ctx.lineTo(mouseX, h);
+                ctx.moveTo(0, mouseY); ctx.lineTo(w, mouseY);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(mouseX, mouseY, 12, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(6, 182, 212, 0.6)';
+                ctx.shadowColor = '#06b6d4';
+                ctx.stroke();
+
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = '9px "JetBrains Mono"';
+                ctx.fillText(`PRB_LOC: [${Math.floor(mouseX)}px, ${Math.floor(mouseY)}px]`, mouseX + 18, mouseY - 8);
+                
+                ctx.lineWidth = 0.5;
+                ctx.strokeStyle = 'rgba(168, 85, 247, 0.2)';
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(mouseX, mouseY);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            ctx.save();
+            energyPoints.forEach(p => {
+                p.y -= p.speed;
+                if (p.y < 0) {
+                    p.y = h; p.x = Math.random() * w;
+                }
+                ctx.fillStyle = `rgba(168, 85, 247, ${0.15 + Math.sin(Date.now() * 0.001 + p.x) * 0.05})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.restore();
+
+            requestAnimationFrame(mainHardwareLoop);
+        }
+        mainHardwareLoop();
+
+
+        // --- 4. Agentic AI Conversational Assistant Framework ---
+        function toggleAgentWindow() {
+            const el = document.getElementById('agentTerminalWindow');
+            if(el) el.classList.toggle('hidden');
+        }
+
+        function openAgentAndAsk(question) {
+            const el = document.getElementById('agentTerminalWindow');
+            if(el) el.classList.remove('hidden');
+            document.getElementById('chatInput').value = question;
+            handleChatSubmit();
+        }
+
+        function handleChatSubmit() {
+            const inputEl = document.getElementById('chatInput');
+            const queryText = inputEl.value.trim();
+            if (!queryText) return;
+
+            // Render User Bubble
+            appendChatBubble("User", queryText, "bg-purple-900/40 text-purple-200 border-purple-800/40");
+            inputEl.value = "";
+
+            // Dynamic Runtime Intent Extraction Loops matching current project vault variables
+            let matchedResponse = "";
+            const cleanQuery = queryText.toLowerCase();
+
+            // Check if query is targeting projects generally
+            if (cleanQuery.includes("project") || cleanQuery.includes("repo") || cleanQuery.includes("github") || cleanQuery.includes("work")) {
+                matchedResponse = "Sai Jishnu Nath has cataloged several design arrays in his architecture safe vaults. Current compiled profiles: " + 
+                                  projectVault.map(p => `[${p.title} (${p.tag})]`).join(", ") + ". You can explore any of these repositories via his primary link node: https://github.com/notjishnu4690";
+            }
+            // Check if query targets skills
+            else if (cleanQuery.includes("skill") || cleanQuery.includes("verilog") || cleanQuery.includes("stack") || cleanQuery.includes("language") || cleanQuery.includes("tool")) {
+                matchedResponse = "Jishnu's hardware register stack contains: Verilog HDL Engineering, RTL Design & Structural Synthesis mapping, Digital Logic Simulation, Semiconductor Technology principles, Git branch version management, and hardware-to-software logic prototyping.";
+            }
+            // Check if query targets background details
+            else if (cleanQuery.includes("profile") || cleanQuery.includes("who is") || cleanQuery.includes("about") || cleanQuery.includes("jishnu") || cleanQuery.includes("name")) {
+                matchedResponse = "Sai Jishnu Nath is an Electronics and Communication Engineering (ECE) student and digital logic design enthusiast operating from the Greater Hyderabad Area node, designing reliable hardware architectures using structural RTL development blocks.";
+            }
+            // Check if query targets contacts
+            else if (cleanQuery.includes("contact") || cleanQuery.includes("email") || cleanQuery.includes("linkedin") || cleanQuery.includes("reach")) {
+                matchedResponse = "You can securely handshake with Jishnu via Email at saijishnunath@gmail.com, or access his explicit LinkedIn profile matrix at https://www.linkedin.com/in/sai-jishnu-nath-gorthi-58a625287.";
+            }
+            // Check specific individual projects dynamically inside the vault array
+            else {
+                let projectFound = false;
+                for (let proj of projectVault) {
+                    if (proj.tokens.some(token => cleanQuery.includes(keyword = token)) || cleanQuery.includes(proj.title.toLowerCase())) {
+                        matchedResponse = `Inspecting configuration for [${proj.title}]: This module is compiled with a secure target node link: ${proj.link}. Structural Breakdown: ${proj.desc}`;
+                        projectFound = true;
+                        break;
+                    }
+                }
+                if (!projectFound) {
+                    matchedResponse = "Query unhandled by JISHNU_CORE. My semantic logic arrays are trained to analyze Jishnu's 'profile', 'skills matrix', 'contact parameters', or any repository in his 'project vault' array. Please recalibrate your text input.";
+                }
+            }
+
+            // Trigger Agent Reasoning Thought-Chain simulation step
+            const container = document.getElementById('agentStreamOutput');
+            const thoughtWrapper = document.createElement('div');
+            thoughtWrapper.className = "p-2 rounded bg-slate-900/50 border border-slate-800 text-[11px] text-fuchsia-500/85 font-mono italic animate-pulse";
+            thoughtWrapper.innerHTML = `[THINKING: Processing tokens... Querying hardware dynamic arrays... Executing structural text compilation...]`;
+            container.appendChild(thoughtWrapper);
+            container.scrollTop = container.scrollHeight;
+
+            // Render Agent Bubble with typing stream simulation after thought step concludes
+            setTimeout(() => {
+                thoughtWrapper.remove(); 
+                appendChatBubble("JISHNU_CORE", matchedResponse, "bg-slate-900 text-slate-300 border-purple-950", true);
+            }, 1100);
+        }
+
+        function appendChatBubble(sender, text, classes, streamEffect = false) {
+            const container = document.getElementById('agentStreamOutput');
+            const bubbleId = "bubble_" + Date.now();
+            
+            const wrapper = document.createElement('div');
+            wrapper.className = `p-2.5 rounded border text-xs leading-relaxed ${classes}`;
+            wrapper.innerHTML = `<span class="font-bold block mb-1 text-[10px] tracking-wider uppercase ${sender === 'User' ? 'text-purple-300' : 'text-fuchsia-400'}">${sender}:</span>`;
+            
+            const textSpan = document.createElement('span');
+            textSpan.id = bubbleId;
+            wrapper.appendChild(textSpan);
+            container.appendChild(wrapper);
+            
+            if (streamEffect) {
+                let idx = 0;
+                let streamInterval = setInterval(() => {
+                    if (idx < text.length) {
+                        textSpan.innerHTML += text.charAt(idx);
+                        idx++;
+                        container.scrollTop = container.scrollHeight;
+                    } else {
+                        clearInterval(streamInterval);
+                    }
+                }, 12);
+            } else {
+                textSpan.innerHTML = text;
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
